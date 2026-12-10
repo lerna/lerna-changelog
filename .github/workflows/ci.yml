@@ -20,14 +20,15 @@ jobs:
         node-version: ["12", "14", "16"]
 
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
 
-      - uses: pnpm/action-setup@v2.2.4
+      - uses: pnpm/action-setup@v6.1.1
         with:
-          version: 6.12.0
+          version: 8.15.9
+          standalone: true
 
       - run: pnpm install
       - run: pnpm build
