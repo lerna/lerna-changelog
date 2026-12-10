@@ -11,15 +11,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 14.x
+          node-version: 26.x
           registry-url: 'https://registry.npmjs.org'
 
-      - uses: pnpm/action-setup@v2.2.4
+      - uses: pnpm/action-setup@v6.1.1
         with:
-          version: 6.12.0
+          version: 8.15.9
+          standalone: true
 
       - run: pnpm install
 
