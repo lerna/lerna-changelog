@@ -2,28 +2,44 @@ name: Release
 
 on:
   push:
-    tags:
-      - '*'
+    tags: ["v*"]
+
+permissions:
+  contents: read
 
 jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # Exchanged for a short-lived npm token (trusted publishing)
 
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - name: Checkout code
+        uses: actions/checkout@v7
         with:
-          node-version: 26.x
-          registry-url: 'https://registry.npmjs.org'
+          persist-credentials: false
 
-      - uses: pnpm/action-setup@v6.1.1
+      - name: Use Node.js latest
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          check-latest: true
+          package-manager-cache: false # Never use the cache in release builds to avoid cache poisoning.
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6.1.1
         with:
           version: 8.15.9
           standalone: true
 
-      - run: pnpm install
+      - name: Install
+        run: pnpm install
 
-      - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # The package is staged rather than published: a maintainer has to
+      # approve it on npm (`npm stage approve <stage-id>`, with 2FA) before it
+      # is released.
+      - name: Stage on npm
+        run: npm stage publish --provenance

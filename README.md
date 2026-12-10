@@ -1,13 +1,13 @@
 lerna-changelog
 ==============================================================================
 
-[![TravisCI Build Status][travis-badge]][travis-badge-url]
+[![CI Build Status][ci-badge]][ci-badge-url]
 [![Latest NPM release][npm-badge]][npm-badge-url]
 
 [npm-badge]: https://img.shields.io/npm/v/lerna-changelog.svg
 [npm-badge-url]: https://www.npmjs.com/package/lerna-changelog
-[travis-badge]: https://img.shields.io/travis/lerna/lerna-changelog/master.svg
-[travis-badge-url]: https://travis-ci.org/lerna/lerna-changelog
+[ci-badge]: https://github.com/babel/lerna-changelog/actions/workflows/ci.yml/badge.svg?branch=master
+[ci-badge-url]: https://github.com/babel/lerna-changelog/actions/workflows/ci.yml?query=branch%3Amaster
 
 PR-based changelog generator with monorepo support
 
