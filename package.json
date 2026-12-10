@@ -64,6 +64,15 @@
   "engines": {
     "node": "12.* || 14.* || >= 16"
   },
+  "pnpm": {
+    "overrides": {
+      "@tootallnate/once@<2.0.1": "^2.0.1",
+      "basic-ftp@<6.2.4": "^6.2.4",
+      "lodash@<4.18.0": "^4.18.0",
+      "tar@<8.0.2": "^8.0.2",
+      "tmp@<0.2.6": "^0.2.6"
+    }
+  },
   "changelog": {
     "repo": "lerna/lerna-changelog",
     "labels": {
