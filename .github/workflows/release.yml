@@ -2,8 +2,10 @@ name: Release
 
 on:
   push:
-    tags:
-      - '*'
+    tags: ["v*"]
+
+permissions:
+  contents: read
 
 jobs:
   release:
@@ -11,19 +13,29 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - name: Checkout code
+        uses: actions/checkout@v7
         with:
-          node-version: 26.x
-          registry-url: 'https://registry.npmjs.org'
+          persist-credentials: false
 
-      - uses: pnpm/action-setup@v6.1.1
+      - name: Use Node.js latest
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          check-latest: true
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false # Never use the cache in release builds to avoid cache poisoning.
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6.1.1
         with:
           version: 8.15.9
           standalone: true
 
-      - run: pnpm install
+      - name: Install
+        run: pnpm install
 
-      - run: npm publish
+      - name: Publish to npm
+        run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

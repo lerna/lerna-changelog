@@ -10,29 +10,46 @@ on:
       - "v*"
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   tests:
     name: "Tests on Node.js ${{ matrix.node-version }}"
     runs-on: ubuntu-latest
 
     strategy:
+      fail-fast: false
       matrix:
         node-version: ["12", "14", "16", "18", "20", "22", "24", "26"]
 
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       # Install pnpm before setup-node: the self-installer runs `npm ci` on a
       # lockfile v3, which the npm 6 bundled with Node 12/14 cannot read.
-      - uses: pnpm/action-setup@v6.1.1
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6.1.1
         with:
           version: 8.15.9
           standalone: true
 
-      - uses: actions/setup-node@v7
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
+          cache: pnpm
 
-      - run: pnpm install
-      - run: pnpm build
-      - run: pnpm test
+      - name: Install
+        run: pnpm install
+      - name: Build
+        run: pnpm build
+      - name: Test
+        run: pnpm test
