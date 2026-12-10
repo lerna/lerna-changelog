@@ -21,14 +21,17 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: ${{ matrix.node-version }}
 
+      # Install pnpm before setup-node: the self-installer runs `npm ci` on a
+      # lockfile v3, which the npm 6 bundled with Node 12/14 cannot read.
       - uses: pnpm/action-setup@v6.1.1
         with:
           version: 8.15.9
           standalone: true
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
 
       - run: pnpm install
       - run: pnpm build
